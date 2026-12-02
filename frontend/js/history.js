@@ -12,7 +12,7 @@ loadHistory();
 
 async function loadHistory() {
     try {
-        const response = await authFetch(`${API_BASE_URL}/history/me`);
+        const response = await apiFetch("/history/me");
 
         if (response.status === 401) {
             logout();
@@ -78,12 +78,12 @@ function renderAttempts(attempts) {
         });
 
         row.innerHTML = `
-            <span>${attempt.category}</span>
-            <span class="attempt-score">${attempt.score} pts</span>
-            <span>${attempt.totalQuestions}</span>
-            <span>${date}</span>
+            <span>${escapeHtml(attempt.category)}</span>
+            <span class="attempt-score">${Number(attempt.score) || 0} pts</span>
+            <span>${Number(attempt.totalQuestions) || 20}</span>
+            <span>${escapeHtml(date)}</span>
             <span>
-                <button class="history-delete-btn" data-id="${attempt._id}">
+                <button class="history-delete-btn" data-id="${escapeHtml(attempt._id)}">
                     <i class="fa-solid fa-trash"></i> Delete
                 </button>
             </span>
@@ -102,7 +102,7 @@ async function deleteAttempt(id) {
     if (!confirmed) return;
 
     try {
-        const response = await authFetch(`${API_BASE_URL}/history/${id}`, {
+        const response = await apiFetch(`/history/${encodeURIComponent(id)}`, {
             method: "DELETE"
         });
 

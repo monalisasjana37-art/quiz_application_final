@@ -20,9 +20,8 @@ registerForm.addEventListener("submit", async function (e) {
     registerBtn.textContent = "Creating account...";
 
     try {
-        const registerResponse = await fetch(`${API_BASE_URL}/auth/register`, {
+        const registerResponse = await apiFetch("/auth/register", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ name, email, password })
         });
 
@@ -32,9 +31,8 @@ registerForm.addEventListener("submit", async function (e) {
             throw new Error(registerData.message || "Registration failed");
         }
 
-        const loginResponse = await fetch(`${API_BASE_URL}/auth/login`, {
+        const loginResponse = await apiFetch("/auth/login", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email, password })
         });
 

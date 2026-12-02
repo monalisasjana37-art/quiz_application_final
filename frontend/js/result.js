@@ -36,7 +36,7 @@ async function saveToLeaderboard() {
             return;
         }
 
-        const response = await authFetch(`${API_BASE_URL}/leaderboard/save`, {
+        const response = await apiFetch("/leaderboard/save", {
             method: "POST",
 
             body: JSON.stringify({
@@ -67,7 +67,7 @@ saveToLeaderboard().then(() => displayLeaderboard());
 async function displayLeaderboard() {
     try {
         leaderboardRowsEl.innerHTML = "";
-        const response = await fetch(`${API_BASE_URL}/leaderboard/global`);
+        const response = await apiFetch("/leaderboard/global");
         const result = await response.json();
 
         if (!result.leaderboard || result.leaderboard.length === 0) {
@@ -79,15 +79,16 @@ async function displayLeaderboard() {
             const row = document.createElement("div");
             row.className = "lb-row";
             row.innerHTML = `
-                <span><strong>#${index + 1}</strong> ${entry.name}</span>
-                <span>${entry.category}</span>
-                <span>${entry.score} pts</span>
+                <span><strong>#${index + 1}</strong> ${escapeHtml(entry.name)}</span>
+                <span>${escapeHtml(entry.category)}</span>
+                <span>${Number(entry.score) || 0} pts</span>
             `;
             leaderboardRowsEl.appendChild(row);
         });
     }
     catch (error) {
         console.log(error);
+        leaderboardRowsEl.innerHTML = "<div class='lb-empty'>Unable to load scores.</div>";
     }
 }
 

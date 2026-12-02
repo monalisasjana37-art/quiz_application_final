@@ -20,9 +20,8 @@ loginForm.addEventListener("submit", async function (e) {
     loginBtn.textContent = "Logging in...";
 
     try {
-        const response = await fetch(`${API_BASE_URL}/auth/login`, {
+        const response = await apiFetch("/auth/login", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email, password })
         });
 
